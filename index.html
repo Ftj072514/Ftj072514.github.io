@@ -2,214 +2,1093 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tianjian Feng | ZJU</title>
+    <link rel="preload" href="assets/fonts/crimson-pro-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/kalam-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Choose day or night before the page paints: a remembered choice first,
+      // otherwise whatever the visitor's system uses.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark =
+          stored === "dark" ||
+          (stored !== "light" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      })();
+    </script>
     <style>
-      body {
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
-          sans-serif;
-        line-height: 1.6;
-        color: #333;
-        max-width: 800px;
-        margin: 40px auto;
-        padding: 0 20px;
+      /* fonts are served from this site (assets/fonts), not from a CDN */
+      @font-face {
+        font-family: "Crimson Pro";
+        font-style: normal;
+        font-weight: 200 900;
+        font-display: swap;
+        src: url("assets/fonts/crimson-pro-latin.woff2") format("woff2");
       }
-      h1 {
-        font-size: 2.2em;
-        margin-bottom: 0.2em;
-      }
-      h2 {
-        border-bottom: 1px solid #eee;
-        padding-bottom: 10px;
-        margin-top: 40px;
-      }
-      .links a {
-        margin-right: 15px;
-        color: #007bff;
-        text-decoration: none;
-        font-weight: bold;
-      }
-      a {
-        color: #007bff;
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      .bio {
-        margin-top: 24px;
-      }
-      .pub-item {
-        margin-bottom: 25px;
-      }
-      .pub-title {
-        font-weight: bold;
-        font-size: 1.1em;
-      }
-      .authors {
-        font-size: 0.95em;
-        color: #555;
-      }
-      .venue {
+
+      @font-face {
+        font-family: "Crimson Pro";
         font-style: italic;
-        color: #888;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/crimson-pro-italic-latin.woff2") format("woff2");
       }
-      .contribution-note {
-        font-size: 0.9em;
-        color: #666;
-        margin-top: -10px;
-        margin-bottom: 20px;
+
+      @font-face {
+        font-family: "Kalam";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/kalam-400-latin.woff2") format("woff2");
       }
-      .experience-list {
-        display: grid;
-        gap: 18px;
+
+      @font-face {
+        font-family: "Kalam";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("assets/fonts/kalam-700-latin.woff2") format("woff2");
       }
+
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+      }
+
+      :root {
+        --paper: #f7f3ea;
+        --ink: #23211e;
+        --soft: #57524b;
+        --faint: #8b8478;
+        --pen: #27509b; /* fountain-pen blue: notes, links, dates */
+        --margin-line: rgba(196, 70, 70, 0.36);
+        --marker: rgba(255, 219, 77, 0.55);
+        --rule: #d8d0bf;
+        --edge: rgba(120, 92, 48, 0.13); /* the sheet darkens toward its edges */
+        --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .07 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+        --logo-blend: multiply; /* logos sit straight on the paper */
+        --logo-bg: transparent;
+        --logo-pad: 0px;
+        color-scheme: light;
+        --serif: "Crimson Pro", "Iowan Old Style", Georgia, "Songti SC", serif;
+        --hand: "Kalam", "Bradley Hand", "Segoe Print", cursive;
+        --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+        --col: 700px; /* width of the text column, centred in the window */
+        --pad: 28px;
+        --gutter: 168px; /* width of the note margin (wide screens only) */
+        --gap: 40px; /* space between margin notes and the text column */
+      }
+
+      /* ---------- night notebook ----------
+         The switch in the corner sets data-theme on <html>; a visitor's choice
+         is remembered. Without JavaScript the page follows the system. */
+      :root[data-theme="dark"] {
+        --paper: #1d1c1a;
+        --ink: #ebe5d8;
+        --soft: #bdb6a8;
+        --faint: #8f887b;
+        --pen: #9fb9ff; /* the pen turns to a pale blue chalk */
+        --margin-line: rgba(238, 122, 122, 0.34);
+        --marker: rgba(255, 213, 79, 0.3);
+        --rule: #3d3932;
+        --edge: rgba(0, 0, 0, 0.42);
+        --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .05 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+        --logo-blend: normal; /* logos become small white stickers */
+        --logo-bg: #fff;
+        --logo-pad: 4px;
+        color-scheme: dark;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          --paper: #1d1c1a;
+          --ink: #ebe5d8;
+          --soft: #bdb6a8;
+          --faint: #8f887b;
+          --pen: #9fb9ff; /* the pen turns to a pale blue chalk */
+          --margin-line: rgba(238, 122, 122, 0.34);
+          --marker: rgba(255, 213, 79, 0.3);
+          --rule: #3d3932;
+          --edge: rgba(0, 0, 0, 0.42);
+          --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .05 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+          --logo-blend: normal; /* logos become small white stickers */
+          --logo-bg: #fff;
+          --logo-pad: 4px;
+          color-scheme: dark;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--paper);
+        background-image: var(--grain);
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 19.5px;
+        line-height: 1.62;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* the sheet darkens slightly toward its edges */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1; /* behind the text, so words near the edge stay crisp */
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at 50% 40%,
+          transparent 55%,
+          var(--edge) 100%
+        );
+        mix-blend-mode: multiply;
+      }
+
+      /* ---------- page: a notebook sheet with a ruled margin ---------- */
+      .page {
+        position: relative;
+        max-width: calc(var(--col) + 2 * var(--pad));
+        margin: 0 auto;
+        padding: 76px var(--pad) 110px;
+      }
+
+      .page::before {
+        /* the red margin line */
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(var(--pad) - var(--gap) / 2);
+        width: 1.5px;
+        background: var(--margin-line);
+      }
+
+      /* by default a note sits above its entry, inside the text column */
+      .row > .note {
+        margin-bottom: 4px;
+      }
+
+      /* wide windows: the text column stays centred and the notes hang
+         in the left margin, on the far side of the red line */
+      @media (min-width: 1180px) {
+        .row {
+          display: grid;
+          grid-template-columns: var(--gutter) minmax(0, 1fr);
+          column-gap: var(--gap);
+          align-items: baseline;
+          margin-left: calc(-1 * (var(--gutter) + var(--gap)));
+        }
+
+        .row > .note {
+          grid-column: 1;
+          text-align: right;
+          margin-bottom: 0;
+        }
+
+        .row > .main {
+          grid-column: 2;
+        }
+
+        .row > .note small {
+          display: block;
+          margin: 0 0 2px;
+        }
+      }
+
+      /* ---------- day / night switch ---------- */
+      .theme-toggle {
+        position: absolute;
+        top: 24px;
+        right: var(--pad);
+        width: 40px;
+        height: 40px;
+        padding: 5px;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        color: var(--pen);
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .theme-toggle:hover,
+      .theme-toggle:focus-visible {
+        background-color: var(--marker);
+        transform: rotate(-14deg) scale(1.06);
+        outline: none;
+      }
+
+      .theme-toggle svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .theme-toggle .icon-sun,
+      :root[data-theme="dark"] .theme-toggle .icon-moon {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .theme-toggle .icon-sun {
+        display: block;
+      }
+
+      :root:not([data-theme]) .theme-toggle {
+        display: none; /* no JavaScript: nothing to switch */
+      }
+
+      /* ---------- masthead ---------- */
+      .name {
+        margin: 0;
+        font-family: var(--hand);
+        font-weight: 700;
+        font-size: clamp(50px, 9.5vw, 84px);
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        transform: rotate(-1.4deg);
+        transform-origin: left center;
+      }
+
+      .name-wrap {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+      }
+
+      /* a shuttlecock in flight, drawn in pen next to the name */
+      .birdie {
+        position: absolute;
+        left: calc(100% - 4px);
+        top: -6px;
+        width: 108px;
+        height: 81px;
+        color: var(--pen);
+        overflow: visible;
+      }
+
+      .birdie-body {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .name-wrap:hover .birdie-body {
+          animation: birdie-hit 0.7s ease-out;
+        }
+      }
+
+      @keyframes birdie-hit {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        35% {
+          transform: translate(14px, -14px) rotate(10deg);
+        }
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+      }
+
+      /* a few stars come out around the name at night */
+      .stars {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .stars {
+        display: block;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) .stars {
+          display: block;
+        }
+      }
+
+      .star {
+        position: absolute;
+        overflow: visible;
+        fill: #ffd76a;
+        stroke: none;
+      }
+
+      .star.is-outline {
+        fill: none;
+        stroke: var(--pen);
+        stroke-width: 1.6;
+        stroke-linejoin: round;
+      }
+
+      .star-a {
+        left: -30px;
+        top: -4px;
+        width: 20px;
+        height: 20px;
+        --tilt: -12deg;
+      }
+
+      .star-b {
+        left: 44%;
+        top: -26px;
+        width: 15px;
+        height: 15px;
+        --tilt: 16deg;
+        animation-delay: 0.12s;
+      }
+
+      .star-c {
+        left: calc(100% + 104px);
+        top: 44px;
+        width: 13px;
+        height: 13px;
+        --tilt: 8deg;
+        animation-delay: 0.24s;
+      }
+
+      .star-d {
+        left: 17%;
+        top: calc(100% - 2px);
+        width: 10px;
+        height: 10px;
+        --tilt: -20deg;
+        animation-delay: 0.36s;
+      }
+
+      .star {
+        transform: rotate(var(--tilt));
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .star {
+          animation-name: star-out;
+          animation-duration: 0.7s;
+          animation-timing-function: cubic-bezier(0.2, 1.5, 0.4, 1);
+          animation-fill-mode: backwards;
+        }
+      }
+
+      @keyframes star-out {
+        0% {
+          opacity: 0;
+          transform: rotate(calc(var(--tilt) - 90deg)) scale(0);
+        }
+        60% {
+          opacity: 1;
+          transform: rotate(calc(var(--tilt) + 12deg)) scale(1.35);
+        }
+        100% {
+          opacity: 1;
+          transform: rotate(var(--tilt)) scale(1);
+        }
+      }
+
+      /* a phrase circled in pen */
+      .circled {
+        position: relative;
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0 0.4em 0 0.3em;
+      }
+
+      .circled svg {
+        position: absolute;
+        left: -0.5em;
+        top: -0.1em;
+        width: calc(100% + 1em);
+        height: calc(100% + 0.26em);
+        color: var(--pen);
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .tagline {
+        margin: 18px 0 0;
+        font-style: italic;
+        font-size: 1.08em;
+        color: var(--soft);
+      }
+
+      .links {
+        margin: 16px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 22px;
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      /* ---------- text and links ---------- */
+      p {
+        margin: 0 0 0.9em;
+      }
+
+      a {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--pen);
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 3px;
+        transition: background-color 0.15s ease;
+      }
+
+      a:hover,
+      a:focus-visible {
+        background-color: var(--marker);
+        outline: none;
+      }
+
+      .links a {
+        color: var(--pen);
+        text-decoration-color: transparent;
+      }
+
+      .links a:hover,
+      .links a:focus-visible {
+        text-decoration-color: var(--pen);
+      }
+
+      .bio {
+        margin-top: 44px;
+      }
+
+      /* ---------- sections ---------- */
+      section {
+        margin-top: 58px;
+      }
+
+      h2 {
+        display: inline-block;
+        margin: 0 0 18px -0.2em;
+        padding: 0 0.3em 0 0.2em;
+        font-family: var(--hand);
+        font-weight: 700;
+        font-size: 31px;
+        line-height: 1.15;
+        /* a stroke of highlighter behind the lower half of the word */
+        background: linear-gradient(
+          transparent 52%,
+          var(--marker) 52%,
+          var(--marker) 90%,
+          transparent 90%
+        );
+        transform: rotate(-0.7deg);
+        transform-origin: left center;
+      }
+
+      .note {
+        font-family: var(--hand);
+        color: var(--pen);
+        font-size: 18.5px;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+
+      .note small {
+        display: inline;
+        margin-right: 6px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+
+      .aside {
+        margin: -6px 0 6px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--faint);
+      }
+
+      /* ---------- experience ---------- */
+      .entry {
+        padding: 16px 0;
+        border-bottom: 1px dashed var(--rule);
+      }
+
+      .entry.is-centered {
+        align-items: center;
+      }
+
+      .entry:first-of-type {
+        border-top: 1px dashed var(--rule);
+      }
+
       .experience-item {
         display: grid;
-        grid-template-columns: 56px 1fr;
+        grid-template-columns: 46px 1fr;
         gap: 16px;
         align-items: center;
       }
+
       .experience-logo {
-        width: 56px;
-        height: 56px;
+        width: 46px;
+        height: 46px;
         object-fit: contain;
+        padding: var(--logo-pad);
+        border-radius: 10px;
+        background: var(--logo-bg);
+        mix-blend-mode: var(--logo-blend);
       }
+
       .experience-title {
-        font-weight: bold;
-        font-size: 1.05em;
+        font-weight: 600;
+        font-size: 1.06em;
+        line-height: 1.3;
       }
+
       .experience-meta {
-        color: #555;
+        font-style: italic;
+        color: var(--soft);
       }
-      .experience-date {
-        color: #888;
-        font-size: 0.95em;
+
+      /* ---------- publications ---------- */
+      .pub-title {
+        font-weight: 600;
+        font-size: 1.1em;
+        line-height: 1.32;
       }
-      b {
-        color: #000;
+
+      .authors {
+        margin-top: 5px;
+        font-style: italic;
+        font-size: 0.92em;
+        line-height: 1.45;
+        color: var(--soft);
+      }
+
+      .authors b {
+        font-style: normal;
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--pen);
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 3px;
+      }
+
+      .pub-links {
+        margin-top: 9px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .pub-links a {
+        color: var(--pen);
+        text-decoration-color: transparent;
+      }
+
+      .pub-links a::after {
+        content: " \2197";
+      }
+
+      .pub-links a:hover,
+      .pub-links a:focus-visible {
+        text-decoration-color: var(--pen);
+      }
+
+      /* ---------- a small secret in Misc: click "BLG" ---------- */
+      .misc-line {
+        position: relative;
+      }
+
+      .egg {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 3px;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .egg:focus-visible {
+        background-color: var(--marker);
+        outline: none;
+      }
+
+      /* a small trophy hops up out of the word, bounces once, and floats away */
+      .egg-pop {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform: translate(-50%, -100%);
+        pointer-events: none;
+      }
+
+      .egg-pop img {
+        display: block;
+        width: 24px;
+        height: auto;
+        opacity: 0;
+        transform-origin: 50% 100%;
+        filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.3));
+      }
+
+      .egg-pop.is-popping img {
+        animation: egg-hop 1.9s ease-out forwards;
+      }
+
+      /* it never stands straight: it lands leaning to the right and leaves on a slant */
+      @keyframes egg-hop {
+        0% {
+          opacity: 0;
+          transform: translate(-6px, 14px) scale(0.2) rotate(-20deg);
+        }
+        13% {
+          opacity: 1;
+          transform: translate(2px, -16px) scale(1.18) rotate(26deg);
+        }
+        26% {
+          transform: translate(0, 0) scale(0.94) rotate(5deg);
+        }
+        38% {
+          transform: translate(1px, -7px) scale(1.04) rotate(20deg);
+        }
+        50% {
+          transform: translate(0, 0) scale(1) rotate(10deg);
+        }
+        60%,
+        72% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1) rotate(14deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(11px, -24px) scale(0.9) rotate(30deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .egg-pop.is-popping img {
+          transform: rotate(14deg);
+          animation: egg-show 1.9s linear forwards;
+        }
+      }
+
+      @keyframes egg-show {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        10%,
+        80% {
+          opacity: 1;
+        }
+      }
+
+      ::selection {
+        background: var(--marker);
+      }
+
+      /* ---------- small screens ---------- */
+      @media (max-width: 720px) {
+        body {
+          font-size: 18px;
+        }
+
+        .page {
+          padding: 44px 22px 80px 34px;
+        }
+
+        .page::before {
+          left: 18px;
+        }
+
+        .birdie {
+          left: auto;
+          right: 40px;
+          top: -42px;
+          width: 60px;
+          height: 45px;
+        }
+
+        .theme-toggle {
+          top: 8px;
+          right: 10px;
+          width: 36px;
+          height: 36px;
+        }
+
+        .star-a {
+          left: -16px;
+          top: -12px;
+          width: 15px;
+          height: 15px;
+        }
+
+        .star-c {
+          display: none;
+        }
+      }
+
+      @media print {
+        :root,
+        :root[data-theme="dark"] {
+          --paper: #fff;
+          --ink: #111;
+          --soft: #444;
+          --faint: #666;
+          --pen: #27509b;
+          --marker: rgba(255, 219, 77, 0.55);
+          --rule: #ccc;
+          --logo-blend: multiply;
+          --logo-bg: transparent;
+          --logo-pad: 0px;
+        }
+
+        body {
+          background: #fff;
+        }
+
+        body::after,
+        .page::before,
+        .theme-toggle,
+        .stars {
+          display: none !important;
+        }
       }
     </style>
   </head>
   <body>
-    <h1>Tianjian Feng</h1>
-    <p>Senior Undergraduate in Computer Science @ Zhejiang University</p>
-
-    <div class="links">
-      <a href="mailto:ftj072514@gmail.com">Email</a>
-      <a href="CV_0416.pdf">CV [PDF]</a>
-      <a href="https://github.com/Ftj072514">GitHub</a>
-      <a href="https://scholar.google.com/citations?user=VoRlYR8AAAAJ&hl=en">Google Scholar</a>
-    </div>
-
-    <p class="bio">
-      I am a final-year undergraduate studying Computer Science at Zhejiang
-      University, where I conduct research with
-      <a href="https://cshen.github.io/">Chunhua Shen</a> and
-      <a href="https://stan-haochen.github.io/">Hao Chen</a>. I am currently a
-      visiting research intern at the University of Illinois Urbana-Champaign,
-      working with
-      <a href="https://yxw.cs.illinois.edu/">Yuxiong Wang</a>. I am seeking PhD
-      opportunities starting in Fall 2027.
-    </p>
-
-    <h2>Research Interests</h2>
-    <p>
-      My research focuses on scaling and optimizing generative foundations
-      across modalities. I am particularly interested in the intersection of
-      structured reasoning and generative modeling, exploring techniques such as
-      sampling-stage trajectory search, test-time scaling, and latent
-      representation learning. My goal is to develop robust, high-fidelity
-      frameworks that maintain both spatial-temporal consistency and logical
-      integrity in complex inference tasks.
-    </p>
-
-    <h2>Experience</h2>
-    <div class="experience-list">
-      <div class="experience-item">
-        <img
-          class="experience-logo"
-          src="assets/zju-seal.jpg"
-          alt="Zhejiang University logo"
-        />
-        <div>
-          <div class="experience-title">Zhejiang University</div>
-          <div class="experience-meta">B.S. in Computer Science</div>
-          <div class="experience-date">Sep. 2023 - Present</div>
-        </div>
-      </div>
-
-      <div class="experience-item">
-        <img
-          class="experience-logo"
-          src="assets/uiuc-block-i.svg"
-          alt="University of Illinois Urbana-Champaign logo"
-        />
-        <div>
-          <div class="experience-title">
-            University of Illinois Urbana-Champaign
+    <main class="page">
+      <button class="theme-toggle" type="button" aria-label="Switch to night mode">
+        <svg class="icon-moon" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M21 5.5 C 13.5 5, 7.5 10.5, 7.5 17.5 C 7.5 24, 13 28, 19.5 27.5 C 23 27.2, 26 25, 27.5 22 C 20.5 23.5, 15 19, 15.5 13 C 15.8 9.8, 18 7, 21 5.5 Z"
+          />
+          <path d="M25.5 6.4 v3.6 M23.7 8.2 h3.6" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="5.2" />
+          <path
+            d="M16 4.5 v3 M16 24.5 v3 M4.5 16 h3 M24.5 16 h3 M7.9 7.9 l2.1 2.1 M22 22 l2.1 2.1 M7.9 24.1 l2.1 -2.1 M22 10 l2.1 -2.1"
+          />
+        </svg>
+      </button>
+      <header class="row">
+        <div class="main">
+          <div class="name-wrap">
+          <h1 class="name">Tianjian Feng</h1>
+          <span class="stars" aria-hidden="true">
+            <svg class="star star-a" viewBox="0 0 24 24">
+              <path d="M12 2 C 12.6 8, 16 11.4, 22 12 C 16 12.6, 12.6 16, 12 22 C 11.4 16, 8 12.6, 2 12 C 8 11.4, 11.4 8, 12 2 Z" />
+            </svg>
+            <svg class="star star-b is-outline" viewBox="0 0 24 24">
+              <path d="M12 3 L14.4 9.2 L21 9.6 L15.9 13.8 L17.6 20.3 L12 16.7 L6.4 20.3 L8.1 13.8 L3 9.6 L9.6 9.2 Z" />
+            </svg>
+            <svg class="star star-c" viewBox="0 0 24 24">
+              <path d="M12 2 C 12.6 8, 16 11.4, 22 12 C 16 12.6, 12.6 16, 12 22 C 11.4 16, 8 12.6, 2 12 C 8 11.4, 11.4 8, 12 2 Z" />
+            </svg>
+            <svg class="star star-d" viewBox="0 0 24 24">
+              <path d="M12 2 C 12.6 8, 16 11.4, 22 12 C 16 12.6, 12.6 16, 12 22 C 11.4 16, 8 12.6, 2 12 C 8 11.4, 11.4 8, 12 2 Z" />
+            </svg>
+          </span>
+          <svg class="birdie" viewBox="0 0 120 90" aria-hidden="true">
+            <path
+              d="M3 84 C 26 74, 48 58, 64 40"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-dasharray="1 8"
+            />
+            <g
+              class="birdie-body"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <g transform="translate(88 26) rotate(-135) scale(1.4)">
+                <path d="M-6 8 Q0 21 6 8 Z" fill="currentColor" />
+                <path d="M-6 8 L-15 -14 M6 8 L15 -14" />
+                <path
+                  d="M-15 -14 Q-11 -19 -7.5 -15 Q-3.5 -20 0 -16 Q3.5 -20 7.5 -15 Q11 -19 15 -14"
+                />
+                <path d="M-3 8 L-7.5 -15 M0 8 L0 -16 M3 8 L7.5 -15" />
+                <path d="M-11 -4 Q0 0 11 -4" />
+              </g>
+            </g>
+          </svg>
           </div>
-          <div class="experience-meta">Research Intern</div>
-          <div class="experience-date">May 2026 - Present</div>
+          <p class="tagline">
+            Senior Undergraduate in Computer Science @ Zhejiang University
+          </p>
+          <nav class="links" aria-label="Links">
+            <a href="mailto:ftj072514@gmail.com">Email</a>
+            <a href="Tianjian_Feng_CV.pdf">CV [PDF]</a>
+            <a href="https://github.com/Ftj072514">GitHub</a>
+            <a href="https://scholar.google.com/citations?user=VoRlYR8AAAAJ&hl=en"
+              >Google Scholar</a
+            >
+          </nav>
+
+          <p class="bio">
+            I am a final-year undergraduate studying Computer Science at
+            Zhejiang University, where I conduct research with
+            <a href="https://cshen.github.io/">Chunhua Shen</a> and
+            <a href="https://stan-haochen.github.io/">Hao Chen</a>. I am
+            currently a visiting research intern at the University of Illinois
+            Urbana-Champaign, working with
+            <a href="https://yxw.cs.illinois.edu/">Yuxiong Wang</a>. I am
+            seeking PhD opportunities starting in
+            <span class="circled"
+              >Fall 2027.<svg
+                viewBox="0 0 100 40"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 23 C 5 9, 38 3, 68 5 C 95 7, 99 25, 80 33 C 56 41, 13 39, 6 25 C 2 14, 20 6, 46 4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  vector-effect="non-scaling-stroke"
+                /></svg></span
+            >
+          </p>
         </div>
-      </div>
-    </div>
+      </header>
 
-    <h2>Publications</h2>
-    <p class="contribution-note">* indicates equal contribution.</p>
-    <div class="pub-item">
-      <div class="pub-title">
-        TINKER: Diffusion's Gift to 3D--Multi-View Consistent Editing From
-        Sparse Inputs without Per-Scene Optimization
-      </div>
-      <div class="authors">
-        Canyu Zhao*, Xiaoman Li*, <b>Tianjian Feng</b>, Zhiyue Zhao, Hao Chen,
-        Chunhua Shen
-      </div>
-      <div class="venue">Accepted at ICLR 2026</div>
-      <a href="https://arxiv.org/abs/2508.14811">[Arxiv]</a>
-      <a href="https://aim-uofa.github.io/Tinker/">[Project Page]</a>
-    </div>
+      <section class="row">
+        <div class="main">
+          <h2>Research Interests</h2>
+          <p>
+            My research centers on reasoning in generative models: the gap
+            between what a model knows and what it generates. Across video
+            diffusion models and diffusion language models, I study the
+            knowledge these models acquire, how conditioning and decoding use
+            or override it during generation, and how training objectives and
+            inference-time methods can make generation correct. My long-term
+            goal is world models whose predicted consequences can be trusted.
+          </p>
+        </div>
+      </section>
 
-    <div class="pub-item">
-      <div class="pub-title">
-        Beyond Hard Masks: Progressive Token Evolution for Diffusion Language
-        Models
-      </div>
-      <div class="authors">
-        Linhao Zhong*, Linyu Wu*, Bozhen Fang, <b>Tianjian Feng</b>, Chenchen
-        Jing, Wen Wang, Jiaheng Zhang, Hao Chen, Chunhua Shen
-      </div>
-      <div class="venue">Accepted at ACL 2026</div>
-      <a href="https://arxiv.org/abs/2601.07351">[Arxiv]</a>
-      <a href="https://aim-uofa.github.io/EvoTokenDLM/">[Project Page]</a>
-    </div>
+      <section>
+        <div class="row">
+          <div class="main"><h2>Experience</h2></div>
+        </div>
 
-    <div class="pub-item">
-      <div class="pub-title">
-        MMControl: Unified Multi-Modal Control for Joint Audio-Video Generation
-      </div>
-      <div class="authors">
-        Liyang Li, Wen Wang, Canyu Zhao, <b>Tianjian Feng</b>, Zhiyue Zhao, Hao
-        Chen, Chunhua Shen
-      </div>
-      <div class="venue">Accepted at ECCV 2026</div>
-      <a href="https://arxiv.org/abs/2604.19679v2">[Arxiv]</a>
-      <a href="https://aim-uofa.github.io/MMControl/">[Project Page]</a>
-      <a href="https://github.com/aim-uofa/MMControl">[Code]</a>
-    </div>
+        <div class="row entry is-centered">
+          <div class="note">Sep. 2023 - Present</div>
+          <div class="main experience-item">
+            <img
+              class="experience-logo"
+              src="assets/zju-seal.jpg"
+              alt="Zhejiang University logo"
+            />
+            <div>
+              <div class="experience-title">Zhejiang University</div>
+              <div class="experience-meta">B.S. in Computer Science</div>
+            </div>
+          </div>
+        </div>
 
-    <div class="pub-item">
-      <div class="pub-title">
-        Improving Diffusion Language Model Decoding through Joint Search in
-        Generation Order and Token Space
-      </div>
-      <div class="authors">
-        Yangyi Shen*, <b>Tianjian Feng*</b>, Jiaqi Han, Wen Wang, Tianlang Chen,
-        Chunhua Shen, Jure Leskovec, Stefano Ermon
-      </div>
-      <div class="venue">Accepted at EMNLP 2026</div>
-      <a href="https://arxiv.org/abs/2601.20339">[Arxiv]</a>
-    </div>
+        <div class="row entry is-centered">
+          <div class="note">May 2026 - Present</div>
+          <div class="main experience-item">
+            <img
+              class="experience-logo"
+              src="assets/uiuc-block-i.svg"
+              alt="University of Illinois Urbana-Champaign logo"
+            />
+            <div>
+              <div class="experience-title">
+                University of Illinois Urbana-Champaign
+              </div>
+              <div class="experience-meta">Research Intern</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="row">
+          <div class="main">
+            <h2>Publications</h2>
+            <p class="aside">* indicates equal contribution.</p>
+          </div>
+        </div>
+
+        <div class="row entry">
+          <div class="note"><small>Accepted at</small>ICLR 2026</div>
+          <div class="main">
+            <div class="pub-title">
+              TINKER: Diffusion's Gift to 3D--Multi-View Consistent Editing From
+              Sparse Inputs without Per-Scene Optimization
+            </div>
+            <div class="authors">
+              Canyu Zhao*, Xiaoman Li*, <b>Tianjian Feng</b>, Zhiyue Zhao, Hao
+              Chen, Chunhua Shen
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2508.14811">Arxiv</a>
+              <a href="https://aim-uofa.github.io/Tinker/">Project Page</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row entry">
+          <div class="note"><small>Accepted at</small>ACL 2026</div>
+          <div class="main">
+            <div class="pub-title">
+              Beyond Hard Masks: Progressive Token Evolution for Diffusion
+              Language Models
+            </div>
+            <div class="authors">
+              Linhao Zhong*, Linyu Wu*, Bozhen Fang, <b>Tianjian Feng</b>,
+              Chenchen Jing, Wen Wang, Jiaheng Zhang, Hao Chen, Chunhua Shen
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2601.07351">Arxiv</a>
+              <a href="https://aim-uofa.github.io/EvoTokenDLM/">Project Page</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row entry">
+          <div class="note"><small>Accepted at</small>ECCV 2026</div>
+          <div class="main">
+            <div class="pub-title">
+              MMControl: Unified Multi-Modal Control for Joint Audio-Video
+              Generation
+            </div>
+            <div class="authors">
+              Liyang Li, Wen Wang, Canyu Zhao, <b>Tianjian Feng</b>, Zhiyue Zhao,
+              Hao Chen, Chunhua Shen
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2604.19679v2">Arxiv</a>
+              <a href="https://aim-uofa.github.io/MMControl/">Project Page</a>
+              <a href="https://github.com/aim-uofa/MMControl">Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row entry">
+          <div class="note"><small>Accepted at</small>EMNLP 2026</div>
+          <div class="main">
+            <div class="pub-title">
+              Improving Diffusion Language Model Decoding through Joint Search
+              in Generation Order and Token Space
+            </div>
+            <div class="authors">
+              Yangyi Shen*, <b>Tianjian Feng*</b>, Jiaqi Han, Wen Wang, Tianlang
+              Chen, Chunhua Shen, Jure Leskovec, Stefano Ermon
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2601.20339">Arxiv</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="row">
+        <div class="main">
+          <h2>Misc</h2>
+          <p class="misc-line">
+            I am a fan of Bilibili Gaming (<button class="egg" type="button">BLG</button>), the League of Legends team. I also enjoy playing badminton.
+            <span class="egg-pop" aria-hidden="true">
+              <img class="egg-cup" src="assets/egg-trophy.png" alt="" width="103" height="138" />
+            </span>
+          </p>
+        </div>
+      </section>
+    </main>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var button = document.querySelector(".theme-toggle");
+        var system = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function stored() {
+          try {
+            return localStorage.getItem("theme");
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function describe() {
+          var dark = root.getAttribute("data-theme") === "dark";
+          button.setAttribute(
+            "aria-label",
+            dark ? "Switch to day mode" : "Switch to night mode"
+          );
+        }
+
+        button.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+          describe();
+        });
+
+        // Keep following the system until the visitor has chosen for themselves.
+        system.addEventListener("change", function (event) {
+          if (stored()) return;
+          root.setAttribute("data-theme", event.matches ? "dark" : "light");
+          describe();
+        });
+
+        describe();
+      })();
+
+      // Misc: a click on "BLG" makes a small trophy hop up out of the word.
+      (function () {
+        var button = document.querySelector(".egg");
+        var pop = document.querySelector(".egg-pop");
+
+        button.addEventListener("click", function () {
+          // a little right of the word's middle, so it does not sit dead centre
+          pop.style.left = button.offsetLeft + button.offsetWidth * 0.82 + "px";
+          pop.style.top = button.offsetTop + 2 + "px";
+          pop.classList.remove("is-popping");
+          void pop.offsetWidth; // lets the animation start again from the top
+          pop.classList.add("is-popping");
+        });
+      })();
+    </script>
   </body>
 </html>
