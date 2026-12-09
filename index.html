@@ -1116,31 +1116,41 @@
           <div class="note"><small>Accepted at</small>ICLR 2026</div>
           <div class="main pub">
             <div class="pub-thumb">
-              <svg viewBox="0 0 120 120" role="img" aria-label="Sketch: one brush edit carries over to three views of the same object">
-                <g transform="translate(0 8)">
-                <!-- paint: the edited object keeps its new colour in every view -->
-                <path class="sk-hl" d="M58 13 L66 17 L66 27 L58 31 L58 21 L50 17 Z" />
-                <path class="sk-hl" d="M19 70.5 L33 74.5 L33 86 L28 90 L14 85.5 L14 74 Z" />
-                <path class="sk-hl" d="M60 70 L69 74.5 L69 85.5 L60 90 L51 85.5 L51 74.5 Z" />
-                <path class="sk-hl" d="M101 70.5 L87 74.5 L87 86 L92 90 L106 85.5 L106 74 Z" />
-                <path class="sk-hl" d="M88 13.5 L75 19.5 L87 22.5 Z" />
+              <svg viewBox="0 0 120 120" role="img" aria-label="Sketch: a brush paints the roof of a small house, and the roof changes in all three views of it">
+                <g transform="translate(0 4)">
+                <!-- paint: the roof keeps its new colour in every view -->
+                <path class="sk-hl" d="M54 24 L49 14 L67 9 L72 19 Z" />
+                <path class="sk-hl" d="M20 88 L15 78 L33 73 L38 83 Z" />
+                <path class="sk-hl" d="M46 86 L50 76 H70 L74 86 Z" />
+                <path class="sk-hl" d="M100 88 L105 78 L87 73 L82 83 Z" />
+                <path class="sk-hl" d="M90 15 L77 20 L89 24 Z" />
                 <g class="sk" filter="url(#rough)">
                   <!-- the brush -->
-                  <path class="sk-ink" stroke-width="2.6" d="M112 5 L95 13.5" />
-                  <path class="sk-ink" stroke-width="5" stroke-linecap="butt" d="M95 13.5 L88 17.5" />
-                  <path class="sk-ink" d="M88 13.5 L75 19.5 L87 22.5" />
-                  <!-- the object being edited -->
-                  <path class="sk-ink" d="M58 13 L66 17 L58 21 L50 17 Z M50 17 V27 L58 31 V21 M66 17 V27 L58 31" />
-                  <!-- one edit, three views -->
-                  <path d="M53 35 C 47 46, 30 46, 25 58 M58 36 V58 M63 35 C 69 46, 86 46, 95 58" />
-                  <path d="M20 54 L25 59 L30 55 M54 54 L58 59 L62 54 M90 55 L95 59 L100 54" />
-                  <rect x="7" y="64" width="34" height="33" rx="2" />
-                  <rect x="43" y="64" width="34" height="33" rx="2" />
-                  <rect x="79" y="64" width="34" height="33" rx="2" />
+                  <path class="sk-ink" stroke-width="2.6" d="M113 7 L97 15.5" />
+                  <path class="sk-ink" stroke-width="5" stroke-linecap="butt" d="M97 15.5 L90 19" />
+                  <path class="sk-ink" d="M90 15 L77 20 L89 24" />
+                  <!-- the house being edited: a door on the front, a window on one side -->
                   <g class="sk-ink">
-                    <path d="M14 74 L19 70.5 L33 74.5 L28 78.5 Z M14 74 V85.5 L28 90 V78.5 M33 74.5 V86 L28 90" />
-                    <path d="M60 70 L69 74.5 L60 79 L51 74.5 Z M51 74.5 V85.5 L60 90 V79 M69 74.5 V85.5 L60 90" />
-                    <path d="M106 74 L101 70.5 L87 74.5 L92 78.5 Z M106 74 V85.5 L92 90 V78.5 M87 74.5 V86 L92 90" />
+                    <path d="M44 20 L49 14 L54 24 M44 20 V32 L54 36 V24 M54 36 L72 31 V19 M54 24 L72 19 M49 14 L67 9 L72 19" />
+                    <path d="M61 34 V27 L65 26 V33 M46.5 25 L51.5 27 V31 L46.5 29 Z" />
+                  </g>
+                  <!-- one edit, three views -->
+                  <path d="M51 40 C 45 52, 30 52, 25 64 M58 41 V64 M65 40 C 71 52, 86 52, 95 64" />
+                  <path d="M20 60 L25 65 L30 61 M54 60 L58 65 L62 60 M90 61 L95 65 L100 60" />
+                  <rect x="7" y="70" width="34" height="34" rx="2" />
+                  <rect x="43" y="70" width="34" height="34" rx="2" />
+                  <rect x="79" y="70" width="34" height="34" rx="2" />
+                  <g class="sk-ink">
+                    <!-- from the window side -->
+                    <path d="M10 84 L15 78 L20 88 M10 84 V96 L20 100 V88 M20 100 L38 95 V83 M20 88 L38 83 M15 78 L33 73 L38 83" />
+                    <path d="M27 98 V91 L31 90 V97 M12.5 89 L17.5 91 V95 L12.5 93 Z" />
+                    <!-- straight on -->
+                    <path d="M46 86 L50 76 H70 L74 86 Z M48 86 V100 H72 V86" />
+                    <path d="M56 100 V92 H61 V100" />
+                    <!-- from the other side, which has a round window -->
+                    <path d="M110 84 L105 78 L100 88 M110 84 V96 L100 100 V88 M100 100 L82 95 V83 M100 88 L82 83 M105 78 L87 73 L82 83" />
+                    <path d="M93 98 V91 L89 90 V97" />
+                    <circle cx="105" cy="91" r="2.3" />
                   </g>
                 </g>
                 </g>
